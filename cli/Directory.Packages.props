@@ -20,7 +20,7 @@ SPDX-License-Identifier: MIT
     <PackageVersion Include="Tomlyn" Version="2.11.1" />
     <PackageVersion Include="TruePath" Version="2.0.0" />
     <PackageVersion Include="TruePath.SystemIo" Version="2.0.0" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
