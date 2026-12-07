@@ -19,13 +19,13 @@ let IsCi(): bool =
 
 /// <summary>Picks the directory that CI messages are relative to: <c>GITHUB_WORKSPACE</c> if it is set, the current
 /// directory otherwise (other CI systems set <c>CI</c>, but not <c>GITHUB_WORKSPACE</c>).</summary>
-let ResolveCiWorkspace(githubWorkspace: string | null, currentDirectory: string): AbsolutePath =
+let ResolveCiWorkspace(githubWorkspace: string | null, currentDirectory: AbsolutePath): AbsolutePath =
     match githubWorkspace with
     | null
-    | "" -> AbsolutePath currentDirectory
+    | "" -> currentDirectory
     | workspace -> AbsolutePath workspace
 
-let CiWorkspace = lazy ResolveCiWorkspace(Environment.GetEnvironmentVariable "GITHUB_WORKSPACE", Environment.CurrentDirectory)
+let CiWorkspace = lazy ResolveCiWorkspace(Environment.GetEnvironmentVariable "GITHUB_WORKSPACE", AbsolutePath.CurrentWorkingDirectory)
 
 let SetIsCiOverride(value: bool option): unit =
     isCiOverride.Value <- value
