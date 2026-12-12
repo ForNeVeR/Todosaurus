@@ -87,7 +87,7 @@ If neither source is available and connected TODOs exist, the command exits with
 ### Environment Variables
 #### `CI`
 Todosaurus reads the `CI` environment variable to determine if it's running in a CI environment. Certain aspects of behavior depend on it:
-1. In the CI environment, `GITHUB_WORKSPACE` is mandatory.
+1. In the CI environment, `GITHUB_WORKSPACE` is used as the base directory for reported file paths; if it is not set (or is empty), the current working directory is used instead.
 2. In the CI environment, the output format is changed to [GitHub Actions workflow command][gh-workflow-commands] syntax.
 3. In the CI environment, only Git-tracked files are scanned (untracked files are excluded from file discovery). See [file discovery](#file-discovery) for details. This is done to not signal on any CI-only build artifacts that shouldn't be analyzed.
 
@@ -105,7 +105,7 @@ todosaurus …
 ```
 
 #### `GITHUB_WORKSPACE`
-When running in the CI environment, Todosaurus will use `GITHUB_WORKSPACE` to find the path to the repository root. 
+When running in the CI environment, Todosaurus will use `GITHUB_WORKSPACE` to find the path to the repository root. If it is not set or is empty (e.g. on CI systems other than GitHub Actions), Todosaurus falls back to the current working directory.
 
 ### Exit Codes
 | Code | Meaning                                                             |
