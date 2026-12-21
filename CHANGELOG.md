@@ -7,6 +7,10 @@ SPDX-License-Identifier: MIT
 Changelog
 =========
 
+## [Unreleased]
+### Fixed
+- [#327: CLI stops with `NullReferenceException` if `CI` is set and `GITHUB_WORKSPACE` is not](https://github.com/ForNeVeR/Todosaurus/issues/327).
+
 ## [1.14.0] - 2026-11-26
 ### Changed
 - **(Requirement update!)** IntelliJ plugin: the minimal supported IDE version is now 2026.3.
